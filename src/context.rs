@@ -32,7 +32,8 @@ pub mod global {
     ///
     /// ```
     /// # #[cfg(all(feature = "global-context", feature = "rand", feature = "std"))] {
-    /// use secp256k1::{PublicKey, SECP256K1};
+    /// use secp256k1_zkp::{PublicKey, SECP256K1};
+    /// # use secp256k1_zkp::rand;
     /// let _ = SECP256K1.generate_keypair(&mut rand::rng());
     /// # }
     /// ```

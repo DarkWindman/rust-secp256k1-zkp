@@ -45,7 +45,7 @@ use crate::{
 ///
 /// ```
 /// # #[cfg(all(feature = "rand", feature = "std"))] {
-/// use secp256k1::{rand, Secp256k1, SecretKey};
+/// use secp256k1_zkp::{rand, Secp256k1, SecretKey};
 ///
 /// let secp = Secp256k1::new();
 /// let secret_key = SecretKey::new(&mut rand::rng());
@@ -135,8 +135,8 @@ impl str::FromStr for SecretKey {
 ///
 /// ```
 /// # #[cfg(feature =  "alloc")] {
-/// use secp256k1::{SecretKey, Secp256k1, PublicKey};
-///
+/// use secp256k1_zkp::{SecretKey, Secp256k1, PublicKey};
+/// # use secp256k1_zkp::rand;
 /// let secp = Secp256k1::new();
 /// let secret_key = SecretKey::from_byte_array([0xcd; 32]).expect("32 bytes, within curve order");
 /// let public_key = PublicKey::from_secret_key(&secp, &secret_key);
@@ -191,7 +191,7 @@ impl SecretKey {
     ///
     /// ```
     /// # #[cfg(all(feature = "std", feature =  "rand"))] {
-    /// use secp256k1::{rand, SecretKey};
+    /// use secp256k1_zkp::{rand, SecretKey};
     /// let secret_key = SecretKey::new(&mut rand::rng());
     /// # }
     /// ```
@@ -216,7 +216,8 @@ impl SecretKey {
     /// # Examples
     ///
     /// ```
-    /// use secp256k1::SecretKey;
+    /// use secp256k1_zkp::SecretKey;
+    /// # use secp256k1_zkp::rand;
     /// let sk = SecretKey::from_slice(&[0xcd; 32]).expect("32 bytes, within curve order");
     /// ```
     #[deprecated(since = "0.30.0", note = "Use `from_byte_array` instead.")]
@@ -233,7 +234,8 @@ impl SecretKey {
     /// # Examples
     ///
     /// ```
-    /// use secp256k1::SecretKey;
+    /// use secp256k1_zkp::SecretKey;
+    /// # use secp256k1_zkp::rand;
     /// let sk = SecretKey::from_byte_array([0xcd; 32]).expect("32 bytes, within curve order");
     /// ```
     #[inline]
@@ -254,7 +256,7 @@ impl SecretKey {
     ///
     /// ```
     /// # #[cfg(all(feature = "rand", feature = "std"))] {
-    /// use secp256k1::{rand, Secp256k1, SecretKey, Keypair};
+    /// use secp256k1_zkp::{rand, Secp256k1, SecretKey, Keypair};
     ///
     /// let secp = Secp256k1::new();
     /// let keypair = Keypair::new(&secp, &mut rand::rng());
@@ -430,7 +432,7 @@ impl PublicKey {
     ///
     /// ```
     /// # #[cfg(all(feature = "rand", feature = "std"))] {
-    /// use secp256k1::{rand, Secp256k1, SecretKey, PublicKey};
+    /// use secp256k1_zkp::{rand, Secp256k1, SecretKey, PublicKey};
     ///
     /// let secp = Secp256k1::new();
     /// let secret_key = SecretKey::new(&mut rand::rng());
@@ -521,7 +523,7 @@ impl PublicKey {
     ///
     /// ```
     /// # #[cfg(all(feature = "rand", feature = "std"))] {
-    /// use secp256k1::{rand, Secp256k1, PublicKey, Keypair};
+    /// use secp256k1_zkp::{rand, Secp256k1, PublicKey, Keypair};
     ///
     /// let secp = Secp256k1::new();
     /// let keypair = Keypair::new(&secp, &mut rand::rng());
@@ -654,7 +656,7 @@ impl PublicKey {
     ///
     /// ```
     /// # #[cfg(all(feature = "rand", feature = "std"))] {
-    /// use secp256k1::{rand, Secp256k1};
+    /// use secp256k1_zkp::{rand, Secp256k1};
     ///
     /// let secp = Secp256k1::new();
     /// let mut rng = rand::rng();
@@ -680,7 +682,7 @@ impl PublicKey {
     ///
     /// ```
     /// # #[cfg(all(feature = "rand", feature = "std"))] {
-    /// use secp256k1::{rand, Secp256k1, PublicKey};
+    /// use secp256k1_zkp::{rand, Secp256k1, PublicKey};
     ///
     /// let secp = Secp256k1::new();
     /// let mut rng = rand::rng();
@@ -814,7 +816,7 @@ impl<'de> serde::Deserialize<'de> for PublicKey {
 ///
 /// ```
 /// # #[cfg(all(feature = "rand", feature = "std"))] {
-/// use secp256k1::{rand, Keypair, Secp256k1};
+/// use secp256k1_zkp::{rand, Keypair, Secp256k1};
 ///
 /// let secp = Secp256k1::new();
 /// let (secret_key, public_key) = secp.generate_keypair(&mut rand::rng());
@@ -924,7 +926,7 @@ impl Keypair {
     ///
     /// ```
     /// # #[cfg(all(feature = "rand", feature = "std"))] {
-    /// use secp256k1::{rand, Secp256k1, SecretKey, Keypair};
+    /// use secp256k1_zkp::{rand, Secp256k1, SecretKey, Keypair};
     ///
     /// let secp = Secp256k1::new();
     /// let keypair = Keypair::new(&secp, &mut rand::rng());
@@ -971,8 +973,8 @@ impl Keypair {
     ///
     /// ```
     /// # #[cfg(all(feature = "rand", feature = "std"))] {
-    /// use secp256k1::{Secp256k1, Keypair, Scalar};
-    ///
+    /// use secp256k1_zkp::{Secp256k1, Keypair, Scalar};
+    /// # use secp256k1_zkp::rand;
     /// let secp = Secp256k1::new();
     /// let tweak = Scalar::random();
     ///
@@ -1157,7 +1159,7 @@ impl CPtr for Keypair {
 ///
 /// ```
 /// # #[cfg(all(feature = "rand", feature = "std"))] {
-/// use secp256k1::{rand, Secp256k1, Keypair, XOnlyPublicKey};
+/// use secp256k1_zkp::{rand, Secp256k1, Keypair, XOnlyPublicKey};
 ///
 /// let secp = Secp256k1::new();
 /// let keypair = Keypair::new(&secp, &mut rand::rng());
@@ -1305,8 +1307,8 @@ impl XOnlyPublicKey {
     ///
     /// ```
     /// # #[cfg(all(feature = "rand", feature = "std"))] {
-    /// use secp256k1::{Secp256k1, Keypair, Scalar, XOnlyPublicKey};
-    ///
+    /// use secp256k1_zkp::{Secp256k1, Keypair, Scalar, XOnlyPublicKey};
+    /// # use secp256k1_zkp::rand;
     /// let secp = Secp256k1::new();
     /// let tweak = Scalar::random();
     ///
@@ -1365,8 +1367,8 @@ impl XOnlyPublicKey {
     ///
     /// ```
     /// # #[cfg(all(feature = "rand", feature = "std"))] {
-    /// use secp256k1::{Secp256k1, Keypair, Scalar};
-    ///
+    /// use secp256k1_zkp::{Secp256k1, Keypair, Scalar};
+    /// # use secp256k1_zkp::rand;
     /// let secp = Secp256k1::new();
     /// let tweak = Scalar::random();
     ///

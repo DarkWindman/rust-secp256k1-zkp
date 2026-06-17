@@ -21,6 +21,8 @@ const THIS_UNUSED_CONSTANT_IS_YOUR_WARNING_THAT_ALL_THE_CRYPTO_IN_THIS_LIB_IS_DI
 
 mod macros;
 pub mod types;
+pub mod zkp;
+pub use zkp::*;
 
 #[cfg(feature = "recovery")]
 pub mod recovery;
